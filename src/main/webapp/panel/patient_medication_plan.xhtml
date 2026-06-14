@@ -25,6 +25,7 @@
     </ui:define>
 
     <ui:define name="content">
+        <h:form id="patientMedicationPlanForm">
         <div class="data-card">
             <div class="data-card-header">
                 <div class="data-card-title"><span class="dot"></span>Danışan Seçin</div>
@@ -33,23 +34,22 @@
                 </h:panelGroup>
             </div>
             <div class="data-card-body">
-                <h:form id="patientSecimForm">
-                    <div class="patient-grid">
-                        <ui:repeat value="#{dietitianBean.myPatients}" var="h">
-                            <h:commandLink action="#{medicationPlanBean.loadPatient(h)}" styleClass="text-decoration-none">
-                                <div class="patient-kart #{medicationPlanBean.selectedPatient != null and medicationPlanBean.selectedPatient.id == h.id ? 'secili' : ''}">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="patient-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
-                                        <div>
-                                            <div class="patient-name">#{h.username}</div>
-                                            <div class="patient-sub"><i class="fas fa-hospital me-1"></i>#{h.hospital}</div>
-                                        </div>
+                <div class="patient-grid">
+                    <ui:repeat value="#{dietitianBean.myPatients}" var="h">
+                        <h:commandLink action="#{medicationPlanBean.loadPatient(h)}" styleClass="text-decoration-none">
+                            <div class="patient-kart #{medicationPlanBean.selectedPatient != null and medicationPlanBean.selectedPatient.id == h.id ? 'secili' : ''}">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="patient-avatar">#{h.username.substring(0,1).toUpperCase()}</div>
+                                    <div>
+                                        <div class="patient-name">#{h.username}</div>
+                                        <div class="patient-sub"><i class="fas fa-hospital me-1"></i>#{h.hospital}</div>
                                     </div>
                                 </div>
-                            </h:commandLink>
-                        </ui:repeat>
-                    </div>
-                </h:form>
+                            </div>
+                            <f:ajax render="patientMedicationPlanForm" />
+                        </h:commandLink>
+                    </ui:repeat>
+                </div>
             </div>
         </div>
 
@@ -96,6 +96,7 @@
                 </div>
             </div>
         </h:panelGroup>
+        </h:form>
     </ui:define>
 
     <ui:define name="extra-js">

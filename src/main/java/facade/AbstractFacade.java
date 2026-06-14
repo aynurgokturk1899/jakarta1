@@ -7,7 +7,7 @@ import java.util.List;
 
 public abstract class AbstractFacade<T> {
 
-    @PersistenceContext
+    @PersistenceContext(unitName ="testPU")
     private EntityManager em;
 
     private final Class<T> entityClass;

@@ -1,8 +1,10 @@
 package facadeLocal;
 
 import entity.MealSchedule;
-import java.util.List;
+import jakarta.ejb.Local;
 
+import java.util.List;
+@Local
 public interface MealFacadeLocal {
     void addMeal(MealSchedule meal);
     void deleteMeal(Long mealId);

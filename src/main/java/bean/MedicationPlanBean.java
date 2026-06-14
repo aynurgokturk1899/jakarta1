@@ -2,6 +2,7 @@ package bean;
 
 import entity.MedicationSchedule;
 import entity.User;
+import enums.RoleEnum;
 import facadeLocal.MedicationFacadeLocal;
 import jakarta.ejb.EJB;
 import jakarta.faces.context.FacesContext;
@@ -22,27 +23,23 @@ public class MedicationPlanBean implements Serializable {
     @EJB
     private MedicationFacadeLocal medicationFacade;
 
-    public String loadPatient(User patient) {
+    public void loadPatient(User patient) {
         if (patient != null) {
             this.selectedPatient = patient;
-            Integer id = patient.getId().intValue();
-            this.medicationList = medicationFacade.findByPatientId(id);
-            return "patient_medication_plan?faces-redirect=true";
+            this.medicationList = medicationFacade.getAllPatientMedications(patient.getId());
         }
-        return null;
     }
 
     public void init() {
-        // Eğer selectedPatient set edilmemişse, yine oturumdan kontrole edilebilir
         if (selectedPatient == null) {
             User k = (User) FacesContext.getCurrentInstance().getExternalContext().getSessionMap().get("user");
-            if (k != null) {
+            if (k != null && RoleEnum.PATIENT.equals(k.getRole())) {
                 this.selectedPatient = k;
             }
         }
 
         if (selectedPatient != null) {
-            this.medicationList = medicationFacade.findByPatientId(selectedPatient.getId().intValue());
+            this.medicationList = medicationFacade.getAllPatientMedications(selectedPatient.getId());
         }
     }
 

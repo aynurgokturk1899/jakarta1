@@ -12,7 +12,7 @@
     <class>entity.Message</class>
     <class>entity.MedicationSchedule</class>
     <class>entity.MealSchedule</class>
-    <class>entity.AiQuery</class>
+
     <properties>
         <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
     </properties>
